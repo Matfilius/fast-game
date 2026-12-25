@@ -17387,18 +17387,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneLoadTrigger
       objectReference: {fileID: 0}
-    - target: {fileID: 8713370242179338077, guid: 59bf4b4442f745344a04af9abaf6da22, type: 3}
-      propertyPath: id
-      value: 949a8188-0b6a-4105-bd21-e293087d2afc
-      objectReference: {fileID: 0}
-    - target: {fileID: 8713370242179338077, guid: 59bf4b4442f745344a04af9abaf6da22, type: 3}
-      propertyPath: regionScene.m_SceneName
-      value: Tutorial_Region1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8713370242179338077, guid: 59bf4b4442f745344a04af9abaf6da22, type: 3}
-      propertyPath: regionScene.m_SceneAsset
-      value: 
-      objectReference: {fileID: 102900000, guid: 04d5f4fcd389d3741ba381a5efce4f9e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -103,18 +103,32 @@ public class DataPersistenceManager : MonoBehaviour
             NewGame();
         }
 
-        string regionToLoad = string.IsNullOrEmpty(gameData.currentRegionScene)
-            ? defaultRegionScene
-            : gameData.currentRegionScene;
+        gameData.playerPosition = Vector3.zero;
+        gameData.lastCheckpointId = "";
+        gameData.currentRegionScene = defaultRegionScene;
 
-        yield return EnsureRegionLoaded(regionToLoad);
+        yield return EnsureRegionLoaded(defaultRegionScene);
 
-        RegionTracker.SetCurrentRegion(regionToLoad);
+        RegionTracker.SetCurrentRegion(defaultRegionScene);
+        PlacePlayerAtOrigin();
 
         dataPersistenceObjects = FindAllDataPersistenceObjects();
 
         foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
             dataPersistenceObj.LoadData(gameData);
+    }
+
+    private static void PlacePlayerAtOrigin()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null)
+            return;
+
+        player.transform.position = Vector3.zero;
+
+        Rigidbody2D playerBody = player.GetComponent<Rigidbody2D>();
+        if (playerBody != null)
+            playerBody.linearVelocity = Vector2.zero;
     }
 
     private IEnumerator EnsureRegionLoaded(string regionSceneName)
